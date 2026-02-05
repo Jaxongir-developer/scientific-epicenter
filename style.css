@@ -1,0 +1,590 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  color: #fff;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 14px 40px;
+
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(14px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* LEFT (logo + name) */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+/* Navbar ichidagi search input */
+.nav-search {
+  display: none; /* dastlab yashirin */
+  margin-left: 10px;
+}
+
+.nav-search input {
+  padding: 5px;
+  border-radius: 4px;
+  border: none;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  /* background: linear-gradient(135deg, #00f2c3, #4e73df); */
+}
+.logo img{
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  /* background: linear-gradient(135deg, #00f2c3, #4e73df); */
+}
+
+.site-name {
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+}
+
+/* MENU */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  position: relative;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  padding: 6px 0;
+  transition: color 0.3s;
+}
+
+/* underline effect */
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #00f2c3;
+  transition: width 0.3s ease;
+}
+
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* RIGHT */
+.nav-right {
+  font-size: 20px;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* ================= DIVLAR ================= */
+
+.container {
+  max-width: 900px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.add-card {
+  height: 140px;
+  border: 3px dashed #00f2c3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60px;
+  cursor: pointer;
+  border-radius: 15px;
+  transition: 0.3s;
+  margin-bottom: 25px;
+  color: #00f2c3;
+}
+.add-card:hover {
+  background: rgba(0,242,195,0.15);
+  transform: translateY(-3px);
+}
+
+/* Cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+/* Card design */
+.card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* Card content */
+.card p {
+  margin: 0;
+  font-weight: 500;
+  font-size: 15px;
+  word-break: break-word;
+}
+
+/* Card icons */
+.card-icons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.card-icons button {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff; /* text icon uchun */
+  cursor: pointer;
+  font-size: 18px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s;
+}
+
+/* SVG icon doim ko'rinadigan bo'lsin */
+.card-icons button svg {
+  vertical-align: middle;
+  fill: #00f2c3; /* icon rangini yorqinroq qildik */
+  width: 20px;
+  height: 20px;
+  transition: fill 0.3s, transform 0.2s;
+}
+
+.card-icons button:hover svg {
+  fill: #ff5555; /* hoverda rang o'zgaradi */
+  transform: scale(1.2);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:768px){
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  }
+}
+
+
+
+/* .confirm-popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: #1e1e2f;
+  color: #fff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  z-index: 2000;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.confirm-popup.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.popup-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.popup-buttons button {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+#confirmYes {
+  background: #00ff88;
+  color: #000;
+}
+#confirmYes:hover {
+  background: #00cc55;
+}
+
+#confirmNo {
+  background: #ff5555;
+  color: #fff;
+}
+#confirmNo:hover {
+  background: #cc0000;
+}
+ */
+
+ /* .confirm-popup {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.confirm-popup.show {
+  display: flex;
+}
+
+.confirm-popup p {
+  margin-bottom: 15px;
+  font-size: 18px;
+  color: #fff;
+}
+
+.popup-buttons button {
+  padding: 8px 15px;
+  margin: 0 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+#confirmYes {
+  background-color: green;
+  color: #fff;
+}
+
+#confirmNo {
+  background-color: red;
+  color: #fff;
+} */
+
+/* Pop-up fon va oyna */
+.confirm-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5); /* yarim shaffof qora fon */
+  display: none; /* avval yashirin */
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  transition: opacity 0.3s ease;
+}
+
+/* Pop-up ko‘rinishi */
+.confirm-popup.show {
+  display: flex;
+}
+
+/* Ichki oyna */
+.confirm-popup .popup-content {
+  background: #1e1e2f;
+  padding: 25px 30px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 280px;
+  max-width: 350px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  animation: popupAnim 0.3s ease;
+}
+
+/* Matn */
+.confirm-popup p {
+  margin-bottom: 20px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+/* Tugmalar */
+.popup-buttons {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+}
+
+.popup-buttons button {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* Ha - yashil */
+#confirmYes {
+  background-color: #4caf50;
+  color: #fff;
+}
+
+#confirmYes:hover {
+  background-color: #45a049;
+}
+
+/* Yo'q - qizil */
+#confirmNo {
+  background-color: #f44336;
+  color: #fff;
+}
+
+#confirmNo:hover {
+  background-color: #e53935;
+}
+.card-icons button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  margin-left: 5px;
+}
+
+.card-icons button:hover svg {
+  opacity: 0.7;
+  transform: scale(1.1);
+  transition: 0.2s;
+}
+
+.confirm-popup {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: none;
+  justify-content: center; align-items: center;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+
+.confirm-popup.show { display: flex; }
+
+.popup-content {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* Pop-up animatsiyasi */
+@keyframes popupAnim {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+
+/* PDF kartochka animatsiyasi */
+.card.animate-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.card.animate-card-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+
+.footer {
+  background: linear-gradient(135deg, #764ba2, #667eea);
+  padding: 40px 20px;
+  text-align: center;
+  color: #fff;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.footer h3 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.footer .socials {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 15px;
+}
+
+.footer .socials a img {
+  width: 40px;
+  height: 40px;
+  transition: transform 0.3s, filter 0.3s;
+  /* filter: brightness(0) invert(1); ikonlar oq rangda bo'lsin */
+}
+
+.footer .socials a:hover img {
+  transform: scale(1.2) rotate(10deg);
+  /* filter: brightness(1) invert(0.5); */
+}
+
+.footer .phone {
+  font-size: 18px;
+  margin-top: 10px;
+}
+@media (max-width: 768px) {
+  .footer .socials {
+    gap: 15px;
+  }
+
+  .footer .socials a img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .footer h3 {
+    font-size: 20px;
+  }
+
+  .footer .phone {
+    font-size: 16px;
+  }
+}
+
+
+/* Hamburger icon */
+.hamburger {
+  display: none; /* faqat mobil uchun ko‘rinadi */
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Mobil uchun menu */
+@media (max-width:768px){
+
+  .nav-menu {
+    position: absolute;
+    top: 70px;
+    left: 15px;
+    right: 15px;
+
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 10px;
+
+    flex-direction: column;
+    padding: 10px;
+
+    display: none;
+    gap: 8px;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    z-index: 1000;
+  }
+
+  .nav-menu.show {
+    display: flex;
+    animation: slideDown 0.35s ease forwards;
+  }
+
+  .nav-menu li {
+    list-style: none;
+  }
+
+  .nav-menu li a {
+    display: block;
+    padding: 14px;
+    border-radius: 5px;
+
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+
+    background: rgba(255,255,255,0.15);
+    transition: 0.3s;
+  }
+
+  .nav-menu li a:hover {
+    background: rgba(255,255,255,0.3);
+    transform: translateX(5px);
+  }
+}
+/* ✅ MOBILDA HAMBURGER KO‘RINSIN */
+@media (max-width:768px){
+  .hamburger{
+    display: flex;   /* <-- shuni qo‘ymasang, hamburger chiqmaydi */
+  }
+
+  /* desktop menyu chiqib ketmasin */
+  .nav-menu{
+    display: none;   /* menyu faqat hamburger bosilganda show bo‘ladi */
+  }
+
+  .nav-menu.show{
+    display: flex;
+  }
+}
+
+
+/* Animatsiya menu chiqishi */
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+  
+}

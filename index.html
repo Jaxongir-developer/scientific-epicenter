@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ish rejalar jurnali</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="bg"></div>
+<nav class="navbar">
+  <div class="nav-left">
+    <div class="logo"><img src="./image.png" alt=""></div>
+    <span class="site-name">Scientific Epicenter</span>
+  </div>
+
+  <!-- Hamburger icon -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#" data-target="top">Home</a></li>
+    <li><a href="#" data-target="addCard">Add Card</a></li>
+    <li><a href="#" data-target="cards">Projects</a></li>
+    <li><a href="#" data-target="footer">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    🔍
+  </div>
+</nav>
+
+
+<div class="container">
+
+  <!-- + tugmasi doim yuqorida yoki o‘z joyida -->
+  <div class="add-card" id="addCard" title="Add">
+    <span>+</span>
+  </div>
+
+  <!-- Qo‘shilgan divlar -->
+  <div class="cards" id="cards">
+    <!-- Yangi divlar shu yerga qo‘shiladi -->
+  </div>
+
+</div>
+
+ <!-- Pop-up -->
+<div id="confirmPopup" class="confirm-popup">
+  <p id="confirmText"></p>
+  <div class="popup-buttons">
+    <button id="confirmYes">Yes</button> 
+    <button id="confirmNo">No</button>
+  </div>
+</div>
+
+<footer class="footer" id="footer">
+  <div class="footer-content">
+    <h3>Contacts</h3>
+    <div class="socials">
+  <a href="https://instagram.com" target="_blank" title="Instagram">
+    <img style="border-radius: 50%;" src="./instagram.png" alt="Instagram">
+  </a>
+  <a href="https://t.me/scientific_epicenter" target="_blank" title="Telegram">
+    <img src="./telegram.png" alt="Telegram">
+  </a>
+  <a href="https://www.facebook.com/share/14RJKAVmUD3/" target="_blank" title="Facebook">
+    <img src="./facebook.png" alt="Facebook">
+  </a>
+</div>
+
+    <p class="phone">📞 +998 94 606 22 00</p>
+    <span class="site-name">International Scientific Journal</span>
+
+  </div>
+</footer>
+
+<script src="./pp.js"></script>
+</body>
+</html>
