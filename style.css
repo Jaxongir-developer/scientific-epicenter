@@ -9,7 +9,19 @@ body {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea, #764ba2);
 }
+html, body {
+  height: 100%;
+}
 
+.wrapper {
+  min-height: 100vh;          /* ekran balandligi */
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1;                    /* asosiy qism bo‘sh joyni egallasin */
+}
 /* ================= NAVBAR ================= */
 
 .navbar {
@@ -588,3 +600,4 @@ body {
   100% { opacity: 1; transform: translateY(0); }
   
 }
+
